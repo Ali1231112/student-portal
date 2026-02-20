@@ -1,0 +1,1404 @@
+* {
+    margin: 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+**Happy Learning! 📚**---This project is for educational purposes.## 📄 License- [x] Ready for Netlify deployment- [x] Clean code with comments- [x] Responsive design- [x] Admin can modify marks and attendance- [x] Students can only view data- [x] Role-based access control (Admin code: 0000)- [x] Login/Authentication system- [x] 5 pages created## ✅ Checklist for Submission3. Verify all files are in the same directory2. Network tab for file loading issues1. Browser console (F12 → Console tab)For issues or questions, check:## 📧 Support- Check browser network tab for 404 errors- **Solution:** Verify styles.css path is correct**Problem:** Styles not loading- Check browser console for errors- **Solution:** Ensure code is exactly '0000' (no spaces)**Problem:** Authorization code not working- Clear browser cache and refresh- **Solution:** Check if authenticated in browser console**Problem:** Page redirects to login## 🐛 Troubleshooting```background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);```cssEdit `styles.css` and change:### Modify Colors```const ADMIN_CODE = '0000';  // Change this value```javascriptEdit `marks.html` and `attendance.html`:### Change Admin Code```};    'your_id': 'your_password'    'student1': 'pass123',  // Add more users hereconst USERS = {```javascriptEdit `auth.js`:### Change Login Credentials## 📝 Customization- Add HTTPS support- Use environment variables for secrets- Implement proper encryption- Never store sensitive data in client-side code- Use server-side authentication**⚠️ Important:** This project uses client-side authentication for demo purposes. For production:## 🔒 Security Note4. Replace localStorage with database calls3. Update auth.js with database credentials2. Initialize project1. Create account on Firebase/SupabaseTo add a backend database (Firebase, Supabase, etc.):### Note for Netlify:4. Custom domain optional3. Website will be live in seconds2. Drag and drop the project folder1. Create account at netlify.com## 🌐 Deployment on Netlify- **LocalStorage/SessionStorage** - Client-side data persistence- **JavaScript (Vanilla)** - Interactivity and authentication- **CSS3** - Styling with flexbox and grid- **HTML5** - Structure## 🔑 Key Technologies- Mobile: Below 768px- Tablet: 768px - 1199px- Desktop: 1200px+## 📱 Responsive Breakpoints- Professional typography- Color-coded status badges- Smooth animations and transitions- Gradient backgrounds- Responsive design (works on mobile & desktop)- Clean, modern interface## 🎨 Design Features- Star rating system- Filter feedback by category- View all submitted feedback- Select feedback type- Submit feedback with ratings### Feedback- Student view of their own attendance- Recent attendance history- Attendance statistics- Filter by course and date- Mark student attendance### Attendance- Search students by ID or name- Add new student records- Automatic grade calculation- Edit midterm and final marks- View all student marks### Marks- 8 sample lectures across different courses- Duration and instructor information- Course filtering- Video thumbnails and metadata### Lectures- Grade breakdown- Course performance summary- Attendance percentage- Overall GPA display### Dashboard## 📊 Features by Page4. Now you can mark attendance and view statistics3. Enter code: **0000**2. Click **🔓 Authorize Access** button1. Go to **Attendance** page### Attendance Management4. Now you can edit student marks and add new records3. Enter code: **0000**2. Click **🔓 Authorize Access** button1. Go to **Marks** page### Marks Management## 🔓 Accessing Protected Pages   - Use demo credentials: student1 / pass1233. **Login**   - Right-click → Open with → Your browser   - Double-click `index.html` or2. **Open in browser**   - Navigate to `c:\Users\Muham\OneDrive\Desktop\student portal`1. **Open the project folder**## 🚀 How to Run Locally```└── README.md           # This file├── auth.js             # Authentication logic├── styles.css          # Global styles├── feedback.html       # Feedback submission├── attendance.html     # Attendance tracking (Admin)├── marks.html          # Student marks management (Admin)├── lectures.html       # Course videos and materials├── dashboard.html      # Academic performance dashboard├── index.html          # Login pagestudent portal/```## 📁 File Structure- Required for accessing: Marks page and Attendance management- **Special Authorization Code:** 0000### Admin Code- **Password:** pass123- **Student ID:** student1### Login Credentials (Demo)## 🔐 Authentication & Access Control5. **Feedback** - Submit and view student feedback4. **Attendance** - Attendance tracking and marking (Admin only with code 0000)3. **Marks** - Student marks management (Admin only with code 0000)2. **Lectures** - Access to course videos and materials1. **Dashboard** - Student academic performance overviewThis is a full-featured student portal with the following pages:## 📋 Project OverviewA comprehensive student portal with 5 pages, authentication, and role-based access control.    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+html, body {
+    height: 100%;
+}
+
+/* Navigation Bar */
+.navbar {
+    background-color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e0e0e0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    color: #d32f2f;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+.nav-tabs {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-tabs a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    padding: 8px 0;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.nav-tabs a.active {
+    color: #1976d2;
+    border-bottom-color: #1976d2;
+}
+
+.nav-tabs a:hover {
+    color: #1976d2;
+}
+
+.nav-right {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* Welcome Banner */
+.welcome-banner {
+    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+    color: white;
+    padding: 40px;
+    margin: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.welcome-text h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.welcome-text p {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 5px;
+}
+
+.welcome-illustration {
+    opacity: 0.3;
+    font-size: 80px;
+}
+
+/* Academic Calendar Section */
+.calendar-section {
+    margin: 20px;
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+}
+
+.section-icon {
+    width: 40px;
+    height: 40px;
+    background-color: #c8e6c9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2e7d32;
+    font-size: 20px;
+}
+
+.nav-arrow {
+    font-size: 24px;
+    cursor: pointer;
+    color: #1976d2;
+}
+
+/* Week Navigation */
+.week-selector {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    align-items: center;
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+.week-btn {
+    padding: 10px 20px;
+    border: none;
+    background-color: #f5f5f5;
+    color: #333;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.week-btn.active {
+    background-color: #42a5f5;
+    color: white;
+}
+
+.week-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.week-btn.active:hover {
+    background-color: #1976d2;
+}
+
+.week-range {
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Course Tabs */
+.course-tabs {
+    display: flex;
+    gap: 20px;
+    border-bottom: 2px solid #f0f0f0;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    padding-bottom: 15px;
+}
+
+.course-tab {
+    padding: 12px 20px;
+    border: none;
+    background: none;
+    color: #666;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.course-tab.active {
+    color: #42a5f5;
+    border-bottom-color: #42a5f5;
+}
+
+.course-tab:hover {
+    color: #1976d2;
+}
+
+/* Course Content */
+.course-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.course-card {
+    background: white;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.course-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+
+.course-card h3 {
+    color: #333;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.course-card p {
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.course-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 12px;
+    color: #666;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-tabs {
+        gap: 15px;
+    }
+
+    .welcome-banner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .course-content {
+        grid-template-columns: 1fr;
+    }
+
+    .week-selector {
+        justify-content: space-between;
+    }
+}
+
+/* Login Page */
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+
+.login-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    background: white;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: #667eea;
+}
+
+.tab-btn:hover {
+    border-color: #667eea;
+}
+
+.login-box {
+    background: white;
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.login-logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-logo .logo-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 32px;
+    margin: 0 auto 15px;
+}
+
+.login-logo h1 {
+    color: #333;
+    font-size: 24px;
+}
+
+.login-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: none;
+    color: #999;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+    color: #333;
+}
+
+.tab-btn.active {
+    color: #667eea;
+    border-bottom-color: #667eea;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.active-form {
+    display: flex;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: #e0e0e0;
+    color: #333;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.btn-secondary:hover {
+    background: #d0d0d0;
+}
+
+.btn-logout {
+    background: #ff6b6b;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.btn-logout:hover {
+    background: #ff5252;
+}
+
+.demo-credentials {
+    background: #f0f7ff;
+    border-left: 4px solid #667eea;
+    padding: 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.page-header {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.page-header h2 {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.page-header p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.performance-card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.performance-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.card-header h3 {
+    font-size: 16px;
+    color: #333;
+}
+
+.card-header .icon {
+    font-size: 24px;
+}
+
+.large-stat {
+    font-size: 32px;
+    font-weight: bold;
+    color: #667eea;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    color: #666;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    transition: width 0.3s ease;
+}
+
+.progress.success {
+    background: linear-gradient(90deg, #4caf50 0%, #45a049 100%);
+}
+
+/* Dashboard Section */
+.dashboard-section {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+.dashboard-section h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.course-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+}
+
+.course-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+    transition: all 0.3s ease;
+}
+
+.course-item:hover {
+    background: #f0f7ff;
+    transform: translateX(5px);
+}
+
+.course-info {
+    flex: 1;
+}
+
+.course-info h4 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 3px;
+}
+
+.course-info p {
+    font-size: 13px;
+    color: #666;
+}
+
+.course-grade {
+    background: #667eea;
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.course-marks {
+    font-weight: 600;
+    color: #667eea;
+    min-width: 50px;
+    text-align: right;
+}
+
+/* Lectures Grid */
+.lectures-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.lecture-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.lecture-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-4px);
+}
+
+.video-thumbnail {
+    position: relative;
+    width: 100%;
+    height: 160px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 40px;
+}
+
+.play-icon {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.lecture-card:hover .play-icon {
+    transform: scale(1.2);
+}
+
+.duration {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.lecture-content {
+    padding: 15px;
+}
+
+.lecture-content h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.course-name {
+    color: #667eea;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.description {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.lecture-meta {
+    display: flex;
+    gap: 10px;
+    font-size: 12px;
+    color: #999;
+}
+
+/* Filter Bar */
+.filter-bar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-bar select {
+    padding: 10px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+}
+
+.filter-bar input[type="date"],
+.filter-bar input[type="text"] {
+    padding: 10px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Marks Table */
+.marks-table,
+.attendance-table,
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.marks-table thead,
+.attendance-table thead,
+.history-table thead {
+    background-color: #f5f5f5;
+}
+
+.marks-table th,
+.attendance-table th,
+.history-table th {
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.marks-table td,
+.attendance-table td,
+.history-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.marks-table tbody tr:hover,
+.attendance-table tbody tr:hover,
+.history-table tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+.mark-input {
+    padding: 6px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    width: 70px;
+}
+
+.btn-small {
+    background: #667eea;
+    color: white;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.btn-small:hover {
+    background: #764ba2;
+}
+
+/* Search Bar */
+.search-bar {
+    margin-bottom: 20px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* Add Student Section */
+.add-student-section {
+    background: #f9f9f9;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 30px;
+}
+
+.add-student-section h3 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+/* Attendance */
+.attendance-content {
+    display: block;
+}
+
+.attendance-stats {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-badge.present {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-badge.absent {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.status-badge.late {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-badge.excused {
+    background: #e2e3e5;
+    color: #383d41;
+}
+
+.status-select {
+    padding: 6px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.attendance-history {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.attendance-history h3 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Feedback */
+.feedback-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.feedback-form-section,
+.feedback-list-section {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.feedback-form-section h3,
+.feedback-list-section h3 {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 18px;
+}
+
+.rating-group {
+    display: flex;
+    gap: 15px;
+}
+
+.rating-group input[type="radio"] {
+    display: none;
+}
+
+.rating-label {
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+}
+
+.rating-group input[type="radio"]:checked + .rating-label {
+    opacity: 1;
+}
+
+.feedback-list {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.feedback-item {
+    border-left: 4px solid #667eea;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #f9f9f9;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.feedback-item:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.feedback-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 10px;
+}
+
+.feedback-header h4 {
+    color: #333;
+    font-size: 15px;
+}
+
+.feedback-date {
+    color: #999;
+    font-size: 12px;
+}
+
+.feedback-meta {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+.feedback-type {
+    background: #667eea;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.feedback-rating {
+    color: #ff9800;
+    font-weight: 600;
+}
+
+.feedback-text {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.feedback-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border: 1px solid #e0e0e0;
+    background: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.filter-btn.active {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+/* Modal */
+.modal {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 400px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.modal-content p {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.auth-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-buttons button {
+    flex: 1;
+}
+
+.error-message {
+    color: #ff6b6b;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .course-list {
+        grid-template-columns: 1fr;
+    }
+
+    .lectures-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feedback-container {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .marks-table,
+    .attendance-table,
+    .history-table {
+        font-size: 13px;
+    }
+
+    .marks-table th,
+    .attendance-table th,
+    .history-table th,
+    .marks-table td,
+    .attendance-table td,
+    .history-table td {
+        padding: 8px;
+    }
+
+    .nav-tabs {
+        flex-wrap: wrap;
+    }
+
+    .container {
+        padding: 15px;
+    }
+}
