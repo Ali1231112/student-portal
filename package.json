@@ -1,0 +1,18 @@
+{
+  "name": "student-portal",
+  "version": "1.0.0",
+  "description": "Student Portal - Educational Management System",
+  "private": true,
+  "scripts": {
+    "dev": "npx http-server",
+    "build": "echo 'Static site - no build needed'"
+  },
+  "keywords": [
+    "student",
+    "portal",
+    "educational",
+    "management"
+  ],
+  "author": "Muhammad Ali",
+  "license": "MIT"
+}

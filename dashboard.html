@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Portal - Academic Performance Dashboard">
+    <title>Dashboard - Student Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">📚</div>
+            <span>Student Portal</span>
+        </div>
+        <div class="nav-tabs">
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="lectures.html">Lectures</a>
+            <a href="marks.html">Marks</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="feedback.html">Feedback</a>
+        </div>
+        <div class="nav-right">
+            <div class="user-profile">
+                <span id="userDisplay">Student</span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h2>📊 Academic Performance Dashboard</h2>
+            <p>Overall Summary & Performance Metrics</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="performance-card">
+                <div class="card-header">
+                    <h3>Overall GPA</h3>
+                    <span class="icon">🎯</span>
+                </div>
+                <div class="card-content">
+                    <div class="large-stat" id="gpa">3.85</div>
+                    <p class="stat-label">Out of 4.0</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 96%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="performance-card">
+                <div class="card-header">
+                    <h3>Attendance</h3>
+                    <span class="icon">✅</span>
+                </div>
+                <div class="card-content">
+                    <div class="large-stat" id="attendance">92%</div>
+                    <p class="stat-label">Classes Attended</p>
+                    <div class="progress-bar">
+                        <div class="progress success" style="width: 92%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="performance-card">
+                <div class="card-header">
+                    <h3>Courses Enrolled</h3>
+                    <span class="icon">📚</span>
+                </div>
+                <div class="card-content">
+                    <div class="large-stat" id="courses">7</div>
+                    <p class="stat-label">Active Courses</p>
+                </div>
+            </div>
+
+            <div class="performance-card">
+                <div class="card-header">
+                    <h3>Assignments</h3>
+                    <span class="icon">✏️</span>
+                </div>
+                <div class="card-content">
+                    <div class="large-stat" id="assignments">12</div>
+                    <p class="stat-label">Submitted</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-section">
+            <h3>📈 Semester Performance</h3>
+            <div class="course-list">
+                <div class="course-item">
+                    <div class="course-info">
+                        <h4>Computer Science</h4>
+                        <p>Database Systems</p>
+                    </div>
+                    <div class="course-grade">A</div>
+                    <div class="course-marks">92%</div>
+                </div>
+
+                <div class="course-item">
+                    <div class="course-info">
+                        <h4>Mathematics</h4>
+                        <p>Calculus II</p>
+                    </div>
+                    <div class="course-grade">A-</div>
+                    <div class="course-marks">88%</div>
+                </div>
+
+                <div class="course-item">
+                    <div class="course-info">
+                        <h4>Physics</h4>
+                        <p>Quantum Mechanics</p>
+                    </div>
+                    <div class="course-grade">A</div>
+                    <div class="course-marks">90%</div>
+                </div>
+
+                <div class="course-item">
+                    <div class="course-info">
+                        <h4>English</h4>
+                        <p>Literature & Composition</p>
+                    </div>
+                    <div class="course-grade">A</div>
+                    <div class="course-marks">85%</div>
+                </div>
+
+                <div class="course-item">
+                    <div class="course-info">
+                        <h4>Chemistry</h4>
+                        <p>Organic Chemistry</p>
+                    </div>
+                    <div class="course-grade">B+</div>
+                    <div class="course-marks">82%</div>
+                </div>
+
+                <div class="course-item">
+                    <div class="course-info">
+                        <h4>History</h4>
+                        <p>World History</p>
+                    </div>
+                    <div class="course-grade">A-</div>
+                    <div class="course-marks">87%</div>
+                </div>
+
+                <div class="course-item">
+                    <div class="course-info">
+                        <h4>Urdu</h4>
+                        <p>Language & Grammar</p>
+                    </div>
+                    <div class="course-grade">A</div>
+                    <div class="course-marks">89%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        checkAuth();
+        document.getElementById('userDisplay').textContent = getUserDisplayName();
+    </script>
+</body>
+</html>

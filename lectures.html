@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lectures and Video Materials - Student Portal">
+    <title>Lectures & Videos - Student Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">📚</div>
+            <span>Student Portal</span>
+        </div>
+        <div class="nav-tabs">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="lectures.html" class="active">Lectures</a>
+            <a href="marks.html">Marks</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="feedback.html">Feedback</a>
+        </div>
+        <div class="nav-right">
+            <div class="user-profile">
+                <span id="userDisplay">Student</span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h2>🎥 Lectures & Video Materials</h2>
+            <p>Access course lectures and video materials</p>
+        </div>
+
+        <div class="filter-bar">
+            <select id="courseFilter" onchange="filterCourses()">
+                <option value="">All Courses</option>
+                <option value="cs">Computer Science</option>
+                <option value="math">Mathematics</option>
+                <option value="physics">Physics</option>
+                <option value="chemistry">Chemistry</option>
+                <option value="english">English</option>
+            </select>
+        </div>
+
+        <div class="lectures-grid">
+            <div class="lecture-card" data-course="cs">
+                <div class="video-thumbnail">
+                    <span class="play-icon">▶️</span>
+                    <span class="duration">45 mins</span>
+                </div>
+                <div class="lecture-content">
+                    <h3>Database Normalization</h3>
+                    <p class="course-name">Computer Science</p>
+                    <p class="description">Learn about normalization, functional dependencies, and database design principles</p>
+                    <div class="lecture-meta">
+                        <span>📅 Jan 15, 2026</span>
+                        <span>👨‍🏫 Dr. Ahmed</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lecture-card" data-course="cs">
+                <div class="video-thumbnail">
+                    <span class="play-icon">▶️</span>
+                    <span class="duration">50 mins</span>
+                </div>
+                <div class="lecture-content">
+                    <h3>SQL Advanced Queries</h3>
+                    <p class="course-name">Computer Science</p>
+                    <p class="description">Advanced SQL techniques including joins, subqueries, and optimization</p>
+                    <div class="lecture-meta">
+                        <span>📅 Jan 17, 2026</span>
+                        <span>👨‍🏫 Dr. Ahmed</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lecture-card" data-course="math">
+                <div class="video-thumbnail">
+                    <span class="play-icon">▶️</span>
+                    <span class="duration">55 mins</span>
+                </div>
+                <div class="lecture-content">
+                    <h3>Calculus: Integration Techniques</h3>
+                    <p class="course-name">Mathematics</p>
+                    <p class="description">Master integration by parts, substitution, and partial fractions</p>
+                    <div class="lecture-meta">
+                        <span>📅 Jan 16, 2026</span>
+                        <span>👨‍🏫 Prof. Ali</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lecture-card" data-course="physics">
+                <div class="video-thumbnail">
+                    <span class="play-icon">▶️</span>
+                    <span class="duration">60 mins</span>
+                </div>
+                <div class="lecture-content">
+                    <h3>Quantum Mechanics Basics</h3>
+                    <p class="course-name">Physics</p>
+                    <p class="description">Introduction to quantum mechanics, wave functions, and Schrödinger equation</p>
+                    <div class="lecture-meta">
+                        <span>📅 Jan 14, 2026</span>
+                        <span>👨‍🏫 Dr. Hassan</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lecture-card" data-course="chemistry">
+                <div class="video-thumbnail">
+                    <span class="play-icon">▶️</span>
+                    <span class="duration">52 mins</span>
+                </div>
+                <div class="lecture-content">
+                    <h3>Organic Reaction Mechanisms</h3>
+                    <p class="course-name">Chemistry</p>
+                    <p class="description">Understanding SN1, SN2, E1, and E2 reaction mechanisms</p>
+                    <div class="lecture-meta">
+                        <span>📅 Jan 18, 2026</span>
+                        <span>👨‍🏫 Dr. Fatima</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lecture-card" data-course="english">
+                <div class="video-thumbnail">
+                    <span class="play-icon">▶️</span>
+                    <span class="duration">48 mins</span>
+                </div>
+                <div class="lecture-content">
+                    <h3>Literary Analysis: Shakespeare</h3>
+                    <p class="course-name">English</p>
+                    <p class="description">Deep dive into Shakespeare's themes, characters, and literary devices</p>
+                    <div class="lecture-meta">
+                        <span>📅 Jan 19, 2026</span>
+                        <span>👨‍🏫 Mrs. Sarah</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lecture-card" data-course="math">
+                <div class="video-thumbnail">
+                    <span class="play-icon">▶️</span>
+                    <span class="duration">58 mins</span>
+                </div>
+                <div class="lecture-content">
+                    <h3>Linear Algebra: Matrices</h3>
+                    <p class="course-name">Mathematics</p>
+                    <p class="description">Matrix operations, determinants, eigenvalues, and eigenvectors</p>
+                    <div class="lecture-meta">
+                        <span>📅 Jan 20, 2026</span>
+                        <span>👨‍🏫 Prof. Ali</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lecture-card" data-course="cs">
+                <div class="video-thumbnail">
+                    <span class="play-icon">▶️</span>
+                    <span class="duration">65 mins</span>
+                </div>
+                <div class="lecture-content">
+                    <h3>Web Development Basics</h3>
+                    <p class="course-name">Computer Science</p>
+                    <p class="description">HTML, CSS, and JavaScript fundamentals for web applications</p>
+                    <div class="lecture-meta">
+                        <span>📅 Jan 21, 2026</span>
+                        <span>👨‍🏫 Dr. Ahmed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        checkAuth();
+        document.getElementById('userDisplay').textContent = getUserDisplayName();
+
+        function filterCourses() {
+            const filter = document.getElementById('courseFilter').value;
+            const cards = document.querySelectorAll('.lecture-card');
+            
+            cards.forEach(card => {
+                if (filter === '' || card.dataset.course === filter) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

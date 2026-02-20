@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Attendance Management - Student Portal">
+    <title>Attendance - Student Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">📚</div>
+            <span>Student Portal</span>
+        </div>
+        <div class="nav-tabs">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="lectures.html">Lectures</a>
+            <a href="marks.html">Marks</a>
+            <a href="attendance.html" class="active">Attendance</a>
+            <a href="feedback.html">Feedback</a>
+        </div>
+        <div class="nav-right">
+            <div class="user-profile">
+                <span id="userDisplay">Student</span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h2>✅ Attendance Management</h2>
+            <p>Teachers & Admin Only - Mark and View Attendance</p>
+        </div>
+
+        <button class="btn-primary" onclick="requestAuthForAttendance()">🔓 Authorize Access</button>
+
+        <div id="attendanceContent" class="attendance-content" style="display: none;">
+            <div class="attendance-section">
+                <div class="filter-bar">
+                    <select id="courseSelect" onchange="loadAttendance()">
+                        <option value="">Select Course</option>
+                        <option value="cs">Computer Science</option>
+                        <option value="math">Mathematics</option>
+                        <option value="physics">Physics</option>
+                        <option value="chemistry">Chemistry</option>
+                        <option value="english">English</option>
+                    </select>
+                    <input type="date" id="dateSelect" onchange="loadAttendance()">
+                </div>
+
+                <div class="dashboard-section">
+                    <h3>📊 Student Attendance</h3>
+                    <table class="attendance-table">
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Status</th>
+                                <th>Time</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTableBody">
+                            <tr>
+                                <td>S001</td>
+                                <td>Ali Ahmed</td>
+                                <td><span class="status-badge present">Present</span></td>
+                                <td>09:05 AM</td>
+                                <td>
+                                    <select class="status-select" onchange="updateAttendance(this)">
+                                        <option value="present" selected>Present</option>
+                                        <option value="absent">Absent</option>
+                                        <option value="late">Late</option>
+                                        <option value="excused">Excused</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>S002</td>
+                                <td>Fatima Khan</td>
+                                <td><span class="status-badge present">Present</span></td>
+                                <td>09:02 AM</td>
+                                <td>
+                                    <select class="status-select" onchange="updateAttendance(this)">
+                                        <option value="present" selected>Present</option>
+                                        <option value="absent">Absent</option>
+                                        <option value="late">Late</option>
+                                        <option value="excused">Excused</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>S003</td>
+                                <td>Hassan Ali</td>
+                                <td><span class="status-badge late">Late</span></td>
+                                <td>09:30 AM</td>
+                                <td>
+                                    <select class="status-select" onchange="updateAttendance(this)">
+                                        <option value="present">Present</option>
+                                        <option value="absent">Absent</option>
+                                        <option value="late" selected>Late</option>
+                                        <option value="excused">Excused</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>S004</td>
+                                <td>Sara Mohammad</td>
+                                <td><span class="status-badge absent">Absent</span></td>
+                                <td>--</td>
+                                <td>
+                                    <select class="status-select" onchange="updateAttendance(this)">
+                                        <option value="present">Present</option>
+                                        <option value="absent" selected>Absent</option>
+                                        <option value="late">Late</option>
+                                        <option value="excused">Excused</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>S005</td>
+                                <td>Omar Ibrahim</td>
+                                <td><span class="status-badge present">Present</span></td>
+                                <td>09:08 AM</td>
+                                <td>
+                                    <select class="status-select" onchange="updateAttendance(this)">
+                                        <option value="present" selected>Present</option>
+                                        <option value="absent">Absent</option>
+                                        <option value="late">Late</option>
+                                        <option value="excused">Excused</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="btn-primary" onclick="saveAttendance()" style="margin-top: 20px;">💾 Save Attendance Record</button>
+                </div>
+
+                <div class="attendance-stats">
+                    <h3>📈 Attendance Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">92%</div>
+                            <div class="stat-label">Overall Attendance</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">46</div>
+                            <div class="stat-label">Classes Present</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">3</div>
+                            <div class="stat-label">Absences</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">2</div>
+                            <div class="stat-label">Late Arrivals</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="attendance-history">
+                    <h3>📅 Recent Attendance Records</h3>
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Course</th>
+                                <th>Status</th>
+                                <th>Marked By</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Jan 21, 2026</td>
+                                <td>Computer Science</td>
+                                <td><span class="status-badge present">Present</span></td>
+                                <td>Dr. Ahmed</td>
+                            </tr>
+                            <tr>
+                                <td>Jan 20, 2026</td>
+                                <td>Mathematics</td>
+                                <td><span class="status-badge present">Present</span></td>
+                                <td>Prof. Ali</td>
+                            </tr>
+                            <tr>
+                                <td>Jan 19, 2026</td>
+                                <td>Physics</td>
+                                <td><span class="status-badge late">Late</span></td>
+                                <td>Dr. Hassan</td>
+                            </tr>
+                            <tr>
+                                <td>Jan 18, 2026</td>
+                                <td>Chemistry</td>
+                                <td><span class="status-badge present">Present</span></td>
+                                <td>Dr. Fatima</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="studentAttendanceView" class="attendance-content" style="display: none;">
+            <div class="attendance-stats">
+                <h3>📈 Your Attendance Record</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">92%</div>
+                        <div class="stat-label">Overall Attendance</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">46</div>
+                        <div class="stat-label">Classes Present</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Absences</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">Late Arrivals</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="attendance-history">
+                <h3>📅 Your Attendance History</h3>
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Course</th>
+                            <th>Status</th>
+                            <th>Marked By</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Jan 21, 2026</td>
+                            <td>Computer Science</td>
+                            <td><span class="status-badge present">Present</span></td>
+                            <td>Dr. Ahmed</td>
+                        </tr>
+                        <tr>
+                            <td>Jan 20, 2026</td>
+                            <td>Mathematics</td>
+                            <td><span class="status-badge present">Present</span></td>
+                            <td>Prof. Ali</td>
+                        </tr>
+                        <tr>
+                            <td>Jan 19, 2026</td>
+                            <td>Physics</td>
+                            <td><span class="status-badge late">Late</span></td>
+                            <td>Dr. Hassan</td>
+                        </tr>
+                        <tr>
+                            <td>Jan 18, 2026</td>
+                            <td>Chemistry</td>
+                            <td><span class="status-badge present">Present</span></td>
+                            <td>Dr. Fatima</td>
+                        </tr>
+                        <tr>
+                            <td>Jan 17, 2026</td>
+                            <td>English</td>
+                            <td><span class="status-badge absent">Absent</span></td>
+                            <td>Mrs. Sarah</td>
+                        </tr>
+                        <tr>
+                            <td>Jan 16, 2026</td>
+                            <td>Computer Science</td>
+                            <td><span class="status-badge present">Present</span></td>
+                            <td>Dr. Ahmed</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="authModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Authorization Required</h2>
+            <p>Enter the special code to access attendance management</p>
+            <input type="password" id="authCode" placeholder="Enter code" class="auth-input">
+            <div class="modal-buttons">
+                <button class="btn-primary" onclick="verifyAttendanceCode()">Verify</button>
+                <button class="btn-secondary" onclick="closeAuthModal()">View as Student</button>
+            </div>
+            <p id="authError" class="error-message" style="display: none;"></p>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        checkAuth();
+        setTimeout(() => {
+            document.getElementById('userDisplay').textContent = getUserDisplayName();
+        }, 500);
+
+        const ADMIN_CODE = '0000';
+
+        function requestAuthForAttendance() {
+            document.getElementById('authModal').style.display = 'flex';
+            document.getElementById('authCode').value = '';
+            document.getElementById('authError').style.display = 'none';
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').style.display = 'none';
+            document.getElementById('studentAttendanceView').style.display = 'block';
+        }
+
+        function verifyAttendanceCode() {
+            const code = document.getElementById('authCode').value;
+            if (code === ADMIN_CODE) {
+                sessionStorage.setItem('attendanceAuthorized', 'true');
+                document.getElementById('attendanceContent').style.display = 'block';
+                document.getElementById('authModal').style.display = 'none';
+                document.getElementById('authError').style.display = 'none';
+            } else {
+                document.getElementById('authError').style.display = 'block';
+                document.getElementById('authError').textContent = '❌ Invalid code. Access denied.';
+                document.getElementById('authCode').value = '';
+            }
+        }
+
+        if (sessionStorage.getItem('attendanceAuthorized') === 'true') {
+            document.getElementById('attendanceContent').style.display = 'block';
+        } else {
+            document.getElementById('studentAttendanceView').style.display = 'block';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const authCode = document.getElementById('authCode');
+            if (authCode) {
+                authCode.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        verifyAttendanceCode();
+                    }
+                });
+            }
+        });
+
+        function updateAttendance(select) {
+            const status = select.value;
+            const row = select.closest('tr');
+            const statusBadge = row.querySelector('.status-badge');
+            const studentId = row.querySelector('td').textContent;
+            const studentName = row.querySelectorAll('td')[1].textContent;
+            
+            statusBadge.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+            statusBadge.className = 'status-badge ' + status;
+            
+            let attendanceData = JSON.parse(localStorage.getItem('attendanceData')) || {};
+            const course = document.getElementById('courseSelect').value || 'default';
+            const date = document.getElementById('dateSelect').value || new Date().toISOString().split('T')[0];
+            const key = `${date}_${course}_${studentId}`;
+            
+            attendanceData[key] = {
+                studentId: studentId,
+                studentName: studentName,
+                status: status,
+                course: course,
+                date: date,
+                timestamp: new Date().toISOString()
+            };
+            
+            localStorage.setItem('attendanceData', JSON.stringify(attendanceData));
+        }
+
+        function loadAttendance() {
+            const course = document.getElementById('courseSelect').value;
+            const date = document.getElementById('dateSelect').value;
+            
+            let attendanceData = JSON.parse(localStorage.getItem('attendanceData')) || {};
+            
+            const rows = document.querySelectorAll('#attendanceTableBody tr');
+            rows.forEach(row => {
+                const studentId = row.querySelector('td').textContent;
+                const courseVal = course || 'default';
+                const dateVal = date || new Date().toISOString().split('T')[0];
+                const key = `${dateVal}_${courseVal}_${studentId}`;
+                
+                if (attendanceData[key]) {
+                    const savedStatus = attendanceData[key].status;
+                    const statusBadge = row.querySelector('.status-badge');
+                    const statusSelect = row.querySelector('.status-select');
+                    
+                    statusBadge.textContent = savedStatus.charAt(0).toUpperCase() + savedStatus.slice(1);
+                    statusBadge.className = 'status-badge ' + savedStatus;
+                    statusSelect.value = savedStatus;
+                }
+            });
+        }
+        
+        function saveAttendance() {
+            let attendanceData = JSON.parse(localStorage.getItem('attendanceData')) || {};
+            const dataCount = Object.keys(attendanceData).length;
+            
+            alert(`✅ Attendance saved successfully! Total ${dataCount} record(s) saved.`);
+        }
+        
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                loadAttendance();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

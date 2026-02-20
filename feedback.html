@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Feedback and Suggestions - Student Portal">
+    <title>Feedback - Student Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">📚</div>
+            <span>Student Portal</span>
+        </div>
+        <div class="nav-tabs">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="lectures.html">Lectures</a>
+            <a href="marks.html">Marks</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="feedback.html" class="active">Feedback</a>
+        </div>
+        <div class="nav-right">
+            <div class="user-profile">
+                <span id="userDisplay">Student</span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h2>💬 Student Feedback & Suggestions</h2>
+            <p>Share your feedback, concerns, or suggestions to help us improve</p>
+        </div>
+
+        <div class="feedback-container">
+            <div class="feedback-form-section">
+                <h3>📝 Submit Feedback</h3>
+                <form id="feedbackForm" onsubmit="submitFeedback(event)">
+                    <div class="form-group">
+                        <label for="feedbackType">Feedback Type</label>
+                        <select id="feedbackType" required>
+                            <option value="">Select a type</option>
+                            <option value="course">Course Content</option>
+                            <option value="teaching">Teaching Quality</option>
+                            <option value="facilities">Facilities</option>
+                            <option value="admin">Administrative Services</option>
+                            <option value="technology">Technology/Portal</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedbackSubject">Subject</label>
+                        <input type="text" id="feedbackSubject" placeholder="Brief subject of your feedback" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedbackRating">Rating (1-5)</label>
+                        <div class="rating-group">
+                            <input type="radio" name="rating" value="1" id="rating1">
+                            <label for="rating1" class="rating-label">⭐</label>
+                            <input type="radio" name="rating" value="2" id="rating2">
+                            <label for="rating2" class="rating-label">⭐⭐</label>
+                            <input type="radio" name="rating" value="3" id="rating3">
+                            <label for="rating3" class="rating-label">⭐⭐⭐</label>
+                            <input type="radio" name="rating" value="4" id="rating4">
+                            <label for="rating4" class="rating-label">⭐⭐⭐⭐</label>
+                            <input type="radio" name="rating" value="5" id="rating5">
+                            <label for="rating5" class="rating-label">⭐⭐⭐⭐⭐</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedbackMessage">Your Feedback</label>
+                        <textarea id="feedbackMessage" placeholder="Please provide detailed feedback..." rows="6" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedbackEmail">Email (Optional)</label>
+                        <input type="email" id="feedbackEmail" placeholder="your.email@example.com">
+                    </div>
+
+                    <button type="submit" class="btn-primary">📤 Submit Feedback</button>
+                </form>
+            </div>
+
+            <div class="feedback-list-section">
+                <h3>📊 Recent Feedback</h3>
+                <div class="feedback-filters">
+                    <button class="filter-btn active" onclick="filterFeedback('all')">All</button>
+                    <button class="filter-btn" onclick="filterFeedback('course')">Courses</button>
+                    <button class="filter-btn" onclick="filterFeedback('teaching')">Teaching</button>
+                    <button class="filter-btn" onclick="filterFeedback('facilities')">Facilities</button>
+                </div>
+
+                <div id="feedbackList" class="feedback-list">
+                    <div class="feedback-item" data-type="course">
+                        <div class="feedback-header">
+                            <h4>Database Course is Well Structured</h4>
+                            <span class="feedback-date">Jan 19, 2026</span>
+                        </div>
+                        <div class="feedback-meta">
+                            <span class="feedback-type">Course Content</span>
+                            <span class="feedback-rating">⭐⭐⭐⭐⭐ 5/5</span>
+                        </div>
+                        <p class="feedback-text">The database course is very well organized with clear lectures and good examples. The lab work really helps understand the concepts better.</p>
+                    </div>
+
+                    <div class="feedback-item" data-type="teaching">
+                        <div class="feedback-header">
+                            <h4>Great Teaching Methodology</h4>
+                            <span class="feedback-date">Jan 18, 2026</span>
+                        </div>
+                        <div class="feedback-meta">
+                            <span class="feedback-type">Teaching Quality</span>
+                            <span class="feedback-rating">⭐⭐⭐⭐ 4/5</span>
+                        </div>
+                        <p class="feedback-text">Prof. Ali's teaching style is excellent. He explains complex topics in a simple way and is always available for doubt sessions.</p>
+                    </div>
+
+                    <div class="feedback-item" data-type="facilities">
+                        <div class="feedback-header">
+                            <h4>Lab Facilities Need Improvement</h4>
+                            <span class="feedback-date">Jan 17, 2026</span>
+                        </div>
+                        <div class="feedback-meta">
+                            <span class="feedback-type">Facilities</span>
+                            <span class="feedback-rating">⭐⭐⭐ 3/5</span>
+                        </div>
+                        <p class="feedback-text">The computer lab needs upgraded systems. Some machines are outdated and cause issues during programming assignments.</p>
+                    </div>
+
+                    <div class="feedback-item" data-type="course">
+                        <div class="feedback-header">
+                            <h4>More Practical Projects Needed</h4>
+                            <span class="feedback-date">Jan 16, 2026</span>
+                        </div>
+                        <div class="feedback-meta">
+                            <span class="feedback-type">Course Content</span>
+                            <span class="feedback-rating">⭐⭐⭐⭐ 4/5</span>
+                        </div>
+                        <p class="feedback-text">The course content is good, but I would like to see more real-world projects to apply what we learn in the classroom.</p>
+                    </div>
+
+                    <div class="feedback-item" data-type="teaching">
+                        <div class="feedback-header">
+                            <h4>Appreciate the Support</h4>
+                            <span class="feedback-date">Jan 15, 2026</span>
+                        </div>
+                        <div class="feedback-meta">
+                            <span class="feedback-type">Teaching Quality</span>
+                            <span class="feedback-rating">⭐⭐⭐⭐⭐ 5/5</span>
+                        </div>
+                        <p class="feedback-text">Teachers are very supportive and always willing to help. The one-on-one guidance really helped me improve my performance.</p>
+                    </div>
+
+                    <div class="feedback-item" data-type="course">
+                        <div class="feedback-header">
+                            <h4>Online Resources Are Helpful</h4>
+                            <span class="feedback-date">Jan 14, 2026</span>
+                        </div>
+                        <div class="feedback-meta">
+                            <span class="feedback-type">Course Content</span>
+                            <span class="feedback-rating">⭐⭐⭐⭐ 4/5</span>
+                        </div>
+                        <p class="feedback-text">Having access to recorded lectures and online materials is very helpful. I can review topics whenever I need to.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        checkAuth();
+        document.getElementById('userDisplay').textContent = getUserDisplayName();
+
+        function submitFeedback(event) {
+            event.preventDefault();
+            
+            const type = document.getElementById('feedbackType').value;
+            const subject = document.getElementById('feedbackSubject').value;
+            const rating = document.querySelector('input[name="rating"]:checked')?.value || '0';
+            const message = document.getElementById('feedbackMessage').value;
+            const email = document.getElementById('feedbackEmail').value;
+
+            const feedbackList = document.getElementById('feedbackList');
+            const newFeedback = document.createElement('div');
+            newFeedback.className = 'feedback-item';
+            newFeedback.setAttribute('data-type', type);
+            
+            const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+            const typeLabels = {
+                'course': 'Course Content',
+                'teaching': 'Teaching Quality',
+                'facilities': 'Facilities',
+                'admin': 'Administrative Services',
+                'technology': 'Technology/Portal',
+                'other': 'Other'
+            };
+            const typeLabel = typeLabels[type] || 'Feedback';
+            const stars = '⭐'.repeat(rating);
+            
+            newFeedback.innerHTML = `
+                <div class="feedback-header">
+                    <h4>${subject}</h4>
+                    <span class="feedback-date">${today}</span>
+                </div>
+                <div class="feedback-meta">
+                    <span class="feedback-type">${typeLabel}</span>
+                    <span class="feedback-rating">${stars} ${rating}/5</span>
+                </div>
+                <p class="feedback-text">${message}</p>
+            `;
+            
+            feedbackList.insertBefore(newFeedback, feedbackList.firstChild);
+            
+            document.getElementById('feedbackForm').reset();
+            alert('✅ Thank you for your feedback! It has been submitted successfully.');
+        }
+
+        function filterFeedback(type) {
+            const items = document.querySelectorAll('.feedback-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            items.forEach(item => {
+                if (type === 'all' || item.dataset.type === type) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

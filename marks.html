@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Marks Management - Student Portal">
+    <title>Marks - Student Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">📚</div>
+            <span>Student Portal</span>
+        </div>
+        <div class="nav-tabs">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="lectures.html">Lectures</a>
+            <a href="marks.html" class="active">Marks</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="feedback.html">Feedback</a>
+        </div>
+        <div class="nav-right">
+            <div class="user-profile">
+                <span id="userDisplay">Student</span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h2>📝 Student Marks Management</h2>
+            <p>View and Manage Student Marks (Admin Only)</p>
+        </div>
+
+        <button class="btn-primary" onclick="requestAuthorization()">🔓 Authorize Access</button>
+
+        <div id="marksContent" class="marks-content" style="display: none;">
+            <div class="dashboard-section">
+                <h3>📊 Student Marks</h3>
+                
+                <div class="search-bar">
+                    <input type="text" id="searchStudent" placeholder="Search student by ID or name..." onkeyup="searchStudents()">
+                </div>
+
+                <table class="marks-table">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Course</th>
+                            <th>Current Marks</th>
+                            <th>Update Marks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="marksTableBody">
+                        <tr>
+                            <td>S001</td>
+                            <td>Ali Ahmed</td>
+                            <td>Computer Science</td>
+                            <td><span class="marks-badge">95</span></td>
+                            <td>
+                                <select class="marks-select" onchange="updateMarks(this)">
+                                    <option value="95" selected>95</option>
+                                    <option value="90">90</option>
+                                    <option value="85">85</option>
+                                    <option value="80">80</option>
+                                    <option value="75">75</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>S002</td>
+                            <td>Fatima Khan</td>
+                            <td>Mathematics</td>
+                            <td><span class="marks-badge">88</span></td>
+                            <td>
+                                <select class="marks-select" onchange="updateMarks(this)">
+                                    <option value="88" selected>88</option>
+                                    <option value="90">90</option>
+                                    <option value="85">85</option>
+                                    <option value="80">80</option>
+                                    <option value="75">75</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>S003</td>
+                            <td>Hassan Ali</td>
+                            <td>Physics</td>
+                            <td><span class="marks-badge">92</span></td>
+                            <td>
+                                <select class="marks-select" onchange="updateMarks(this)">
+                                    <option value="92" selected>92</option>
+                                    <option value="90">90</option>
+                                    <option value="85">85</option>
+                                    <option value="80">80</option>
+                                    <option value="75">75</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>S004</td>
+                            <td>Sara Mohammad</td>
+                            <td>Chemistry</td>
+                            <td><span class="marks-badge">75</span></td>
+                            <td>
+                                <select class="marks-select" onchange="updateMarks(this)">
+                                    <option value="75" selected>75</option>
+                                    <option value="90">90</option>
+                                    <option value="85">85</option>
+                                    <option value="80">80</option>
+                                    <option value="70">70</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>S005</td>
+                            <td>Omar Ibrahim</td>
+                            <td>English</td>
+                            <td><span class="marks-badge">98</span></td>
+                            <td>
+                                <select class="marks-select" onchange="updateMarks(this)">
+                                    <option value="98" selected>98</option>
+                                    <option value="95">95</option>
+                                    <option value="90">90</option>
+                                    <option value="85">85</option>
+                                    <option value="80">80</option>
+                                </select>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button class="btn-primary" onclick="saveMarks()" style="margin-top: 20px;">💾 Save Marks Record</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="authModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Authorization Required</h2>
+            <p>Enter the special code to access marks management</p>
+            <input type="password" id="authCode" placeholder="Enter code" class="auth-input">
+            <div class="modal-buttons">
+                <button class="btn-primary" onclick="verifyCode()">Verify</button>
+                <button class="btn-secondary" onclick="closeAuthModal()">Cancel</button>
+            </div>
+            <p id="authError" class="error-message" style="display: none;"></p>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        checkAuth();
+        setTimeout(() => {
+            document.getElementById('userDisplay').textContent = getUserDisplayName();
+        }, 500);
+
+        const ADMIN_CODE = '0000';
+
+        function requestAuthorization() {
+            document.getElementById('authModal').style.display = 'flex';
+            document.getElementById('authCode').value = '';
+            document.getElementById('authError').style.display = 'none';
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').style.display = 'none';
+        }
+
+        function verifyCode() {
+            const code = document.getElementById('authCode').value;
+            if (code === ADMIN_CODE) {
+                sessionStorage.setItem('marksAuthorized', 'true');
+                document.getElementById('marksContent').style.display = 'block';
+                document.getElementById('authError').style.display = 'none';
+                closeAuthModal();
+                setTimeout(() => {
+                    loadMarks();
+                }, 100);
+            } else {
+                document.getElementById('authError').style.display = 'block';
+                document.getElementById('authError').textContent = '❌ Invalid code. Access denied.';
+                document.getElementById('authCode').value = '';
+            }
+        }
+
+        if (sessionStorage.getItem('marksAuthorized') === 'true') {
+            document.getElementById('marksContent').style.display = 'block';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const authCode = document.getElementById('authCode');
+            if (authCode) {
+                authCode.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        verifyCode();
+                    }
+                });
+            }
+        });
+
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                loadMarks();
+            }, 500);
+        });
+
+        function loadMarks() {
+            let marksData = JSON.parse(localStorage.getItem('marksData')) || {};
+            const rows = document.querySelectorAll('#marksTableBody tr');
+            rows.forEach(row => {
+                const studentId = row.querySelector('td').textContent.trim();
+                if (marksData[studentId]) {
+                    const savedMarks = marksData[studentId].marks;
+                    const marksBadge = row.querySelector('.marks-badge');
+                    const marksSelect = row.querySelector('.marks-select');
+                    marksBadge.textContent = savedMarks;
+                    marksSelect.value = savedMarks;
+                }
+            });
+        }
+
+        function updateMarks(select) {
+            const marks = select.value;
+            const row = select.closest('tr');
+            const marksBadge = row.querySelector('.marks-badge');
+            const studentId = row.querySelector('td').textContent.trim();
+            const studentName = row.querySelectorAll('td')[1].textContent.trim();
+            
+            marksBadge.textContent = marks;
+            
+            let marksData = JSON.parse(localStorage.getItem('marksData')) || {};
+            marksData[studentId] = {
+                studentId: studentId,
+                studentName: studentName,
+                marks: marks,
+                timestamp: new Date().toISOString()
+            };
+            localStorage.setItem('marksData', JSON.stringify(marksData));
+        }
+        
+        function saveMarks() {
+            let marksData = JSON.parse(localStorage.getItem('marksData')) || {};
+            const dataCount = Object.keys(marksData).length;
+            
+            alert(`✅ Marks saved successfully! Total ${dataCount} record(s) saved.`);
+        }
+
+        function searchStudents() {
+            const input = document.getElementById('searchStudent').value.toLowerCase();
+            const rows = document.querySelectorAll('#marksTableBody tr');
+            
+            rows.forEach(row => {
+                const id = row.cells[0].textContent.toLowerCase();
+                const name = row.cells[1].textContent.toLowerCase();
+                if (id.includes(input) || name.includes(input)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
